@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Navigation -->
+    <nav class="navbar card">
+      <div class="nav-logo">
+        <img src="assets/TestLogo.svg" alt="TestLogo">
+      </div>
+      <ul class="nav-links">
+        <li><a href="#"><img src="assets/home_FILL0_wght300_GRAD0_opsz24.svg" alt="Overview"> Overview</a></li>
+        <li class="active"><a href="#"><img src="assets/group_FILL0_wght300_GRAD0_opsz24.svg" alt="Patients"> Patients</a></li>
+        <li><a href="#"><img src="assets/calendar_today_FILL0_wght300_GRAD0_opsz24.svg" alt="Schedule"> Schedule</a></li>
+        <li><a href="#"><img src="assets/chat_bubble_FILL0_wght300_GRAD0_opsz24.svg" alt="Message"> Message</a></li>
+        <li><a href="#"><img src="assets/credit_card_FILL0_wght300_GRAD0_opsz24.svg" alt="Transactions"> Transactions</a></li>
+      </ul>
+      <div class="nav-profile">
+        <img class="profile-pic" src="assets/senior-woman-doctor-and-portrait-smile-for-health-2023-11-27-05-18-16-utc.png" alt="Doctor Profile">
+        <div class="profile-info">
+          <p class="name">Dr. Jose Simmons</p>
+          <p class="role">General Practitioner</p>
+        </div>
+        <div class="nav-actions">
+          <img src="assets/settings_FILL0_wght300_GRAD0_opsz24.svg" alt="Settings">
+          <img src="assets/more_vert_FILL0_wght300_GRAD0_opsz24.svg" alt="More">
+        </div>
+      </div>
+    </nav>
+
+    <div class="content-wrapper">
+      <!-- Left Sidebar: Patients List -->
+      <aside class="sidebar-left card">
+        <div class="sidebar-header">
+          <h2>Patients</h2>
+          <img src="assets/search_FILL0_wght300_GRAD0_opsz24.svg" alt="Search">
+        </div>
+        <div class="patients-list" id="patientsList">
+          <!-- Patients will be populated here -->
+        </div>
+      </aside>
+
+      <!-- Main Content: Diagnosis History and Diagnostic List -->
+      <main class="main-content">
+        <!-- Diagnosis History -->
+        <section class="diagnosis-history card">
+          <h2>Diagnosis History</h2>
+          
+          <div class="chart-container-wrapper">
+             <div class="chart-box">
+                <div class="chart-header">
+                   <h3>Blood Pressure</h3>
+                   <div class="chart-filter">
+                      <span>Last 6 months</span>
+                      <img src="assets/expand_more_FILL0_wght300_GRAD0_opsz24.svg" alt="Expand">
+                   </div>
+                </div>
+                <div class="canvas-container">
+                  <canvas id="bpChart"></canvas>
+                </div>
+             </div>
+             <div class="bp-legend">
+                <div class="legend-item">
+                   <div class="legend-header">
+                      <span class="dot pink"></span>
+                      <span class="legend-title">Systolic</span>
+                   </div>
+                   <div class="legend-value" id="systolicValue">--</div>
+                   <div class="legend-status">
+                      <img src="assets/ArrowUp.svg" alt="Up" id="systolicIcon">
+                      <span id="systolicStatus">--</span>
+                   </div>
+                </div>
+                <hr>
+                <div class="legend-item">
+                   <div class="legend-header">
+                      <span class="dot purple"></span>
+                      <span class="legend-title">Diastolic</span>
+                   </div>
+                   <div class="legend-value" id="diastolicValue">--</div>
+                   <div class="legend-status">
+                      <img src="assets/ArrowDown.svg" alt="Down" id="diastolicIcon">
+                      <span id="diastolicStatus">--</span>
+                   </div>
+                </div>
+             </div>
+          </div>
+
+          <div class="vital-signs">
+            <div class="vital-card resp">
+              <img src="assets/respiratory rate.svg" alt="Respiratory Rate">
+              <p class="vital-title">Respiratory Rate</p>
+              <h3 class="vital-val" id="respValue">-- bpm</h3>
+              <p class="vital-status" id="respStatus">--</p>
+            </div>
+            <div class="vital-card temp">
+              <img src="assets/temperature.svg" alt="Temperature">
+              <p class="vital-title">Temperature</p>
+              <h3 class="vital-val" id="tempValue">-- °F</h3>
+              <p class="vital-status" id="tempStatus">--</p>
+            </div>
+            <div class="vital-card heart">
+              <img src="assets/HeartBPM.svg" alt="Heart Rate">
+              <p class="vital-title">Heart Rate</p>
+              <h3 class="vital-val" id="heartValue">-- bpm</h3>
+              <p class="vital-status" id="heartStatus">--</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Diagnostic List -->
+        <section class="diagnostic-list card">
+          <h2>Diagnostic List</h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Problem/Diagnosis</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="diagnosticTableBody">
+                <!-- Data will be populated here -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Patient Profile and Lab Results -->
+      <aside class="sidebar-right">
+        <!-- Profile Card -->
+        <section class="profile-card card">
+          <div class="profile-header">
+            <img id="profilePicture" src="assets/Layer 2.png" alt="Patient Picture">
+            <h2 id="profileName">Jessica Taylor</h2>
+          </div>
+          <div class="profile-details">
+            <div class="detail-item">
+              <div class="detail-icon"><img src="assets/BirthIcon.svg" alt="DOB"></div>
+              <div class="detail-text">
+                <span class="label">Date Of Birth</span>
+                <span class="value" id="profileDOB">--</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-icon"><img id="genderIcon" src="assets/FemaleIcon.svg" alt="Gender"></div>
+              <div class="detail-text">
+                <span class="label">Gender</span>
+                <span class="value" id="profileGender">--</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-icon"><img src="assets/PhoneIcon.svg" alt="Phone"></div>
+              <div class="detail-text">
+                <span class="label">Contact Info.</span>
+                <span class="value" id="profilePhone">--</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-icon"><img src="assets/PhoneIcon.svg" alt="Phone"></div>
+              <div class="detail-text">
+                <span class="label">Emergency Contacts</span>
+                <span class="value" id="profileEmergency">--</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-icon"><img src="assets/InsuranceIcon.svg" alt="Insurance"></div>
+              <div class="detail-text">
+                <span class="label">Insurance Provider</span>
+                <span class="value" id="profileInsurance">--</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-show-all">Show All Information</button>
+        </section>
+
+        <!-- Lab Results -->
+        <section class="lab-results card">
+          <h2>Lab Results</h2>
+          <ul id="labResultsList" class="results-list">
+            <!-- Data will be populated here -->
+          </ul>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
